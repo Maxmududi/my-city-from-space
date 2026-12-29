@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My City From Space · 2016–2026</title>
+<meta name="description" content="Compare green cover in ten cities through a decade of Sentinel-2 imagery. Explore satellite posters and annual data.">
+<style>
+@font-face{font-family:Display;src:url(mycity/fonts/BigShoulders-Black.ttf);font-display:swap}
+@font-face{font-family:Archivo;src:url(mycity/fonts/Archivo-Regular.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5%;max-width:1550px;background:#090e11;color:#f5f3e9;font:17px/1.5 Archivo,Arial,sans-serif;--lime:#bef377;--line:#354043}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}nav,.row,.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding:21px 0;font-size:15px}nav strong{margin-right:auto;display:flex;align-items:center;gap:10px}svg{color:var(--lime)}nav a{text-decoration:none}nav button{color:var(--lime)}
+main{display:grid;grid-template-columns: 4fr 6fr;gap:5%;align-items:center;padding:5vw 0}
+small,.label{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+h1,h2,h3{font:normal clamp(68px,7.4vw,114px)/.98 Display,Impact,sans-serif;text-transform:uppercase;margin:20px 0}
+p{color:#bcc6c6;max-width:60ch}h2{font-size:clamp(34px,4vw,64px);margin:0}h3{font-size:32px;margin:0}
+.row{justify-content:space-between;gap:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0;text-decoration:none}
+.tile{position:relative;overflow:hidden;aspect-ratio:1;background:#202b2b}
+.tile img{position:absolute;width:228.6%;top:-88.5%;left:-11.6%}.after img{left:-117.2%}
+.tile span{position:absolute;left:10px;bottom:10px;background:#090e11;padding:4px 10px;font:bold 14px monospace}
+.actions{margin-top:25px;font-size:15px}.cta{background:var(--lime);color:#111;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:bold}
+.key{font-size:14px;color:#c6ceca}.key span:before{content:"";display:inline-block;width:10px;height:10px;background:#25a256;margin-right:7px}.key span+span:before{background:#f24d32}
+section,footer{border-top:1px solid var(--line);padding:32px 0}#cities{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+#cities button{text-align:left;padding:14px;border:1px solid var(--line);border-radius:4px;min-width:0}
+#cities button:hover,#cities [aria-pressed=true]{border-color:var(--lime);background:#18241c}button b{display:block;font-size:19px}button span{color:#bcc6c6;font-size:15px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:6%}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172022;padding:16px;color:var(--lime);font-size:14px}footer{font-size:14px;color:#aabbba}a:hover{opacity:.8}
+@media(max-width:850px){main,.notes{display:block}main{padding:34px 0}article{margin-top:38px}#cities{grid-template-columns:repeat(2,1fr)}.notes div+div{margin-top:30px}nav{gap:12px;font-size:14px}h1{font-size:clamp(52px,11vw,80px)}h1 br{display:none}.key{font-size:12px}.actions{gap:14px}button b{font-size:17px}}
+</style>
+</head>
+<body>
+<nav><strong><svg width="27" height="27" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="15" cy="15" r="11"/><ellipse cx="15" cy="15" rx="15" ry="5" transform="rotate(-35 15 15)"/><circle cx="24" cy="5" r="2" fill="currentColor"/></svg>My City From Space</strong><button id="lang">O‘zbekcha</button><a href="https://github.com/Maxmududi/my-city-from-space">GitHub ↗</a></nav>
+<main>
+<div><small>Sentinel-2 &nbsp; / &nbsp; 2016 — 2026</small>
+<h1 data-uz="Shahrim kosmosdan">My city <br>from space</h1>
+<p data-uz="O‘n yilda shaharlar qanchalik yashillashdi? Sun’iy yo‘ldosh tasvirlarida 10 ta shaharning daraxtzor, maysazor va ekin maydonlarini solishtiring.">How green is your city compared with a decade ago? Explore changes in trees, grass and crops across ten cities through satellite imagery.</p>
+<div class="actions"><a class="cta" href="#atlas" data-uz="Shahar tanlash ↓">Explore 10 cities ↓</a><a href="#method" data-uz="Hisoblash usuli">How it works</a></div></div>
+<article id="focus" aria-live="polite">
+<div class="row"><h2 id="name"></h2><a id="poster" data-uz="To‘liq poster ↗">Full poster ↗</a></div>
+<a class="pair" id="images"><div class="tile"><img alt=""><span>2016</span></div><div class="tile after"><img alt=""><span>2026</span></div></a>
+<div class="row key"><div><span data-uz="Yashil maydon">Green cover</span> &nbsp; <span data-uz="Yo‘qolgan maydon">Green cover lost</span></div><a id="json" download data-uz="Ma’lumotlar ↓">Data ↓</a></div>
+</article></main>
+<section id="atlas"><div class="row"><h3 data-uz="Shaharni tanlang">Choose a city</h3><div class="label">2016–18 → 2024–26</div></div>
+<p data-uz="Foizlar har uch yillik davrda o‘simlik bilan qoplangan quruqlikning o‘rtacha ulushini bildiradi.">Percentages show the average share of land covered by vegetation in each three-year period.</p>
+<div id="cities"></div></section>
+<section class="notes" id="method"><div><h3 data-uz="Hisoblash usuli">How it works</h3>
+<p data-uz="Dastur har bir shahar markazi atrofidagi 30 × 30 km hududni yilning bir xil mavsumida solishtiradi. Suv va bulut to‘sgan joylar chiqariladi. NDVI ko‘rsatkichi 0,40 yoki yuqori bo‘lgan yer yashil hisoblanadi.">The program compares the same season each year across a 30 × 30 km square around each city centre. It excludes water and obscured areas, then counts land with a vegetation index (NDVI) of at least 0.40 as green.</p>
+<p data-uz="Qurg‘oqchilik va ekin almashinuvi ham natijaga ta’sir qiladi. Pekinda 2016-yilgi xira tasvir o‘sishni bo‘rttirib ko‘rsatishi mumkin.">Weather and crop cycles affect the results. Haze in Beijing’s 2016 imagery may exaggerate its increase.</p></div>
+<div><h3 data-uz="O‘z shahringiz posteri">Make your own poster</h3><p data-uz="Kompyuteringizda Git va Python 3 yordamida quyidagi buyruqlarni bajaring. Tashkent o‘rniga o‘z shahringizni yozing.">Run these commands on your computer with Git and Python 3. Replace Tashkent with your city.</p>
+<pre>git clone https://github.com/Maxmududi/my-city-from-space
+cd my-city-from-space
+pip install -r requirements.txt
+python my_city.py "Tashkent"</pre>
+<a href="https://github.com/Maxmududi/my-city-from-space#try-your-city" data-uz="To‘liq qo‘llanma ↗">Read the guide ↗</a></div></section>
+<footer>Contains modified Copernicus Sentinel-2 data 2016–2026 · <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · <a href="https://github.com/Maxmududi/my-city-from-space#credits-and-licence">Credits &amp; licence</a></footer>
+<script>
+const cities=[["Tashkent","Toshkent","36","32"],["Athens","Afina","23","18"],["Beijing","Pekin","40","51"],["Cairo","Qohira","21","18"],["Cape Town","Keyptaun","30","34"],["Dubai","Dubay","4.1","4.7"],["Istanbul","Istanbul","35","34"],["Las Vegas","Las-Vegas","4.7","3.3"],["New York","Nyu-York","35","35"],["Santiago","Santyago","18","16"]];
+const get=id=>document.getElementById(id);
+let uz=navigator.language.startsWith('uz'), selected=0;
+function render(){
+ document.documentElement.lang=uz?'uz':'en';
+ get('lang').textContent=uz?'English':'O‘zbekcha';
+ document.querySelectorAll('[data-uz]').forEach(el=>{
+  el.dataset.en??=el.innerHTML;
+  if(uz) el.textContent=el.dataset.uz;
+  else el.innerHTML=el.dataset.en;
+ });
+ get('cities').replaceChildren();
+ cities.forEach(([en,local,start,end],i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='<b>'+(uz?local:en)+'</b><span>'+start+'% → '+end+'%</span>';
+  button.onclick=()=>{show(i);get('focus').scrollIntoView({block:'center'})};
+  get('cities').append(button);
+ });
+ show(selected);
+}
+function show(i){
+ selected=i;
+ const city=cities[i], title=city[uz?1:0], path='samples/'+city[0].toLowerCase().replaceAll(' ','-');
+ get('name').textContent=title;
+ get('poster').href=get('images').href=path+'.jpg';
+ get('images').ariaLabel=title+' — '+get('poster').textContent;
+ get('json').href=path+'.json';
+ document.querySelectorAll('.tile img').forEach(img=>img.src=path+'.jpg');
+ Array.from(get('cities').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+get('lang').onclick=()=>{uz=!uz;render()};
+render();
+</script></body></html>
